@@ -1,0 +1,148 @@
+# Ground truth PII, extracted and manually verified directly from the source document.
+# Format: ENTITY_TYPE|exact text as it appears in the document
+# Used only to score the redactor's output — never fed into the redactor itself.
+# Values that only look PII-shaped (e.g. table/financial figures that regex matched
+# but which are not real PII) were checked against surrounding context and excluded.
+
+# --- People: promoters, KMPs, directors ---
+PERSON|Sarthak Malvadkar
+PERSON|Kushal Subbayya Hegde
+PERSON|Pushpa Kushal Hegde
+PERSON|Rajesh Kushal Hegde
+PERSON|Rohit Kushal Hegde
+PERSON|Rakhi Girija Shetty
+PERSON|Sandesh Bhagwat
+PERSON|Amod Joshi
+PERSON|Ganesh Prasad
+PERSON|Dinesh Hirachand Munot
+PERSON|Ajay Shriram Patil
+
+# --- People: named contacts at intermediaries / bankers / auditors ---
+PERSON|Prakash Boricha
+PERSON|Shanti Gopalkrishnan
+PERSON|Eric Bacha
+PERSON|Sachin Gawade
+PERSON|Pravin Teli
+PERSON|Siddharth Jadhav
+PERSON|Tushar Gavankar
+PERSON|Varun Badai
+PERSON|Hitesh Ramani
+PERSON|Chitra Raste
+PERSON|Sharmila Joshi
+PERSON|Cherag Gyara
+PERSON|Manisha Shukla
+PERSON|Tushar Wakhele
+PERSON|Ashish Mathew Pulloor
+PERSON|Anand Soni
+PERSON|Lokesh Shah
+PERSON|Soumavo Sarkar
+PERSON|Kishan Rastogi
+PERSON|Abhijit Diwan
+
+# --- Emails ---
+EMAIL_ADDRESS|Ipocmg@icicibank.com
+EMAIL_ADDRESS|Sarthak.malvadkar@kshinterantional.com
+EMAIL_ADDRESS|anand.soni@bajajfinserv.in
+EMAIL_ADDRESS|ashishmp@federalbank.co.in
+EMAIL_ADDRESS|cherag.gyara@icicibank.com
+EMAIL_ADDRESS|cs.connect@kshinternational.com
+EMAIL_ADDRESS|customercare@icicisecurities.com
+EMAIL_ADDRESS|customerservice.mb@nuvama.com
+EMAIL_ADDRESS|eric.bacha@hdfcbank.com
+EMAIL_ADDRESS|hingnetare@gmail.com
+EMAIL_ADDRESS|hitesh.ramani@citi.com
+EMAIL_ADDRESS|ipo@trilegal.com
+EMAIL_ADDRESS|ksh.ipo@nuvama.com
+EMAIL_ADDRESS|ksh@icicisecurities.com
+EMAIL_ADDRESS|kshinternational.ipo@in.mpms.mufg.com
+EMAIL_ADDRESS|manisha.shukla@hdfcbank.com
+EMAIL_ADDRESS|parag.pansare@kirtanepandit.com
+EMAIL_ADDRESS|prakash.boricha@nuvama.com
+EMAIL_ADDRESS|pravin.teli2@hdfcbank.com
+EMAIL_ADDRESS|pro@eximbankindia.in
+EMAIL_ADDRESS|rm6.ifbpune@sbi.co.in
+EMAIL_ADDRESS|sachin.gawade@hdfcbank.com
+EMAIL_ADDRESS|sharmila.joshi@indusind.com
+EMAIL_ADDRESS|sheetal.parab@nuvama.com
+EMAIL_ADDRESS|siddharth.jadhav@hdfcbank.com
+EMAIL_ADDRESS|tushar.gavankar@hdfcbank.com
+
+# --- Company identifiers ---
+CIN|L65190GJ1994PLC021012
+CIN|L65920MH1994PLC080618
+CIN|U28129PN1979PLC141032
+CIN|U67190MH1999PTC118368
+
+SEBI_REG_NO|INBI00000004
+SEBI_REG_NO|INBI00000063
+SEBI_REG_NO|INM000011179
+SEBI_REG_NO|INM000013004
+SEBI_REG_NO|INR000004058
+SEBI_REG_NO|INZ000166136
+
+FIRM_REG_NO|105215W
+FIRM_REG_NO|116417W
+
+# --- Phone numbers ---
+PHONE_NUMBER|+91 20 4505 3237
+PHONE_NUMBER|+ 91 20 45053237
+PHONE_NUMBER|+91 22 40094400
+PHONE_NUMBER|+91 22 4009 4400
+PHONE_NUMBER|+ 91 22 4009 4400
+PHONE_NUMBER|+91 22 6807 7100
+PHONE_NUMBER|+91 81081 14949
+PHONE_NUMBER|+91 22 30752929
+PHONE_NUMBER|+91 22 30752928
+PHONE_NUMBER|+91 22 30752914
+PHONE_NUMBER|022-68052182
+PHONE_NUMBER|+ 91 (20) 6729 5100
+PHONE_NUMBER|+ 91 20 6729 5100
+PHONE_NUMBER|+91 20 6606 4494
+PHONE_NUMBER|+91 20 2640 3100
+PHONE_NUMBER|+91-20-26234000
+PHONE_NUMBER|+ 91 8879770456
+PHONE_NUMBER|+91 20 6769 4648
+PHONE_NUMBER|+91 20 2561 8211
+PHONE_NUMBER|+ 91 91586 40360
+PHONE_NUMBER|+91 20 7157 6403
+
+# --- Websites ---
+WEBSITE|www.bajajfinance.com
+WEBSITE|www.bseindia.com
+WEBSITE|www.eximbankindia.in
+WEBSITE|www.fbil.org.in
+WEBSITE|www.federalbank.co.in
+WEBSITE|www.hdfcbank.com
+WEBSITE|www.icicibank.com
+WEBSITE|www.icicisecurities.com
+WEBSITE|www.in.mpms.mufg.com
+WEBSITE|www.indusind.com
+WEBSITE|www.kshinternational.com
+WEBSITE|www.nseindia.com
+WEBSITE|www.nuvama.com
+WEBSITE|www.oanda.com
+WEBSITE|www.sbi.co.in
+WEBSITE|www.sebi.gov.in
+
+# --- Pincodes (Indian postal codes tied to office/registered addresses) ---
+PINCODE|410 501
+PINCODE|411 045
+PINCODE|414 301
+PINCODE|411 044
+PINCODE|400 051
+PINCODE|400051
+PINCODE|400 025
+PINCODE|400025
+PINCODE|400 013
+PINCODE|400083
+PINCODE|400042
+PINCODE|400020
+PINCODE|411 038
+PINCODE|411 001
+PINCODE|411 004
+PINCODE|411 003
+PINCODE|410 208
+PINCODE|411 008
+PINCODE|411 016
+PINCODE|462 023
+PINCODE|411 030
