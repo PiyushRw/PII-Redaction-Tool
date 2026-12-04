@@ -1,56 +1,49 @@
-# PII Redactor — README
+# PII Redaction Tool
 
-## Approach
+Make a `.docx` copy with detected personally identifiable information replaced by synthetic values. The CLI uses Presidio and spaCy for English entity detection and patterns for emails, websites, and Indian identifiers (including PAN, Aadhaar, phone numbers, and postal PIN codes). A replacement is reused for the same value and entity type within one document.
 
-The redactor combines two detection layers over a `.docx` file 
+## Install and run
 
-1. **NER model (Presidio + spaCy `en_core_web_lg`)** — used for open-ended
-   entity types that don't have a fixed format, primarily `PERSON`,
-   `EMAIL_ADDRESS`, and website hostnames. Presidio's `AnalyzerEngine` wraps
-   spaCy's named-entity recognizer and applies its own scoring/context rules
-   on top.
-2. **Regex-based custom recognizers** — used for India-specific identifiers
-   that have a fixed structure and wouldn't be reliably caught by a general
-   NER model: Aadhaar numbers, PAN, CIN, SEBI registration numbers, firm
-   registration numbers, phone numbers, and  postal
-   PIN codes.
+Use Python 3.12 in a virtual environment. Install the dependencies (including the large spaCy model):
 
-Each detected span is replaced with a **fake value of the same type**,
-generated with the `Faker` library and cached per unique original string
-(so the same original always maps to the same fake value throughout the
-document, keeping cross-references internally consistent).
-
-For images, embedded pictures are OCR'd with **EasyOCR**; if the extracted
-text trips any of the same recognizers, the image is stripped from the
-document rather than redacted in place . I though of just blurring first but
-because the blur may be removed with ai i removed the whole image..
-
-## Tradeoffs and known false positives / negatives
-
-- **Phone regex is intentionally loose.** To catch India's many phone
-  formats (`+91 xx xxxx xxxx`, `0xx-xxxxxxxx`, 10-digit mobile numbers
-  starting 6–9, with optional spaces/dashes), this pattern also matches some 
-  non numbers so that can also be misleading
-- **Website regex is similarly loose** (`word.tld`-shaped strings), and can
-  occasionally match non-URL text that happens to contain a dot followed by
-  letters (e.g. abbreviations).
-- **PIN code regex** (`\d{3}[\s-]?\d{3}`) is unavoidably ambiguous on its
-  own — so any six digit no. could be calssifies as a pin code.
-- **False negatives cluster around names split across table cells.**
-  It sometimes doesn't work well for tables.
-- **State/country names are intentionally not treated as PII.** "Maharashtra"
-  or "India" appearing alone so I didn't remove them just removed the Pin code.
-
-## Evaluation caveat
-
-The redactor's output is scored against a ground-truth file
-(`ground_truth.txt`) of real PII values manually extracted and verified
-from the source document. This ground truth is a large, hand-checked
-sample (127 items) but I can't say it's 100% complete i could have missed some.
-also i couldn't do anything about the physical adrresses.
-
-to run the main.py use this
+```sh
+python -m pip install -r requirements.txt
+python main.py --help
+python main.py fixture.docx --output fixture-redacted.docx
 ```
- python main.py "C:\Users\piyu1\Downloads\Red Herring Prospectus.docx"
- 
- ```
+
+Without `--output`, `fixture.docx` becomes `fixture_REDACTED.docx` beside the input. The input and any existing output are never overwritten.
+
+To inspect pictures, install `easyocr==1.7.2` (`python -m pip install easyocr==1.7.2`); on Windows or Linux you can install CPU-only `torch` and `torchvision` from PyTorch's CPU index first. EasyOCR runs locally; its first image scan can download model weights. Use `--skip-ocr` for text-only processing; any retained pictures are flagged. The CLI never fetches linked images.
+
+| Exit | Meaning |
+| --- | --- |
+| `0` | Copy saved; no specific review issue was flagged. **Still review before sharing.** |
+| `2` | Invalid arguments, missing model, or input/output error. |
+| `3` | Copy saved; inspect retained pictures or an evaluation miss before sharing. |
+
+## What gets scanned
+
+- Word paragraph text in the body (including nested tables and Word text boxes), existing headers/footers (including first/even variants), footnotes, endnotes, and comments. Text is matched across adjacent runs without moving unrelated text or losing run formatting, tabs, or line breaks. A replacement inherits the first matched run's formatting. Crossing detections are masked once over their full union.
+- Embedded pictures in those same parts are removed when OCR finds a supported entity. Removal leaves adjacent run text intact. Failed, skipped, empty, low-confidence (below `0.5`), or unsupported OCR is reported as counts; uncertain images stay in the copy for manual review. A high-confidence OCR result with no match is not proof a picture is safe.
+
+This is a **best-effort review aid**, not a document sanitizer. It does not scrub metadata, hyperlink destinations, image alt text, deleted revisions, embedded objects, fields, or arbitrary package parts. Matches do not span paragraphs, cells, tabs, or hard breaks. Names, addresses, and identifiers may be missed; numeric and domain patterns can also overmatch. Replacements can change text wrapping. Inspect the entire output, including retained images, before sharing.
+
+## Evaluate with synthetic ground truth
+
+Evaluation is opt-in. Create a separate UTF-8 file with one `TYPE|value` per line, for example `EMAIL_ADDRESS|fixture@example.test`, and run:
+
+```sh
+python main.py fixture.docx --output fixture-redacted.docx --ground-truth synthetic-truth.txt
+```
+
+The CLI reports only aggregate counts and fixture metrics, never raw values or OCR text. Fixture recall is the share of listed values not found by a case-insensitive substring check of covered output text; fixture precision compares unique replaced strings with the fixture. Neither metric measures picture coverage or proves a file is safe.
+
+## Tests and CI
+
+```sh
+python -m pip install 'Pillow>=10.1,<14'
+python -m unittest discover -s tests -v
+```
+
+GitHub Actions runs the same suite against generated DOCX fixtures, with the real text analyzer and controlled OCR responses. With EasyOCR installed, set `PII_REAL_OCR=1` when running the suite to also scan a generated picture with the real OCR engine. No source documents or real PII are needed.
