@@ -1,0 +1,25 @@
+name: Synthetic DOCX tests
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  synthetic-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install redactor, spaCy model and fixture dependencies
+        run: python -m pip install -r requirements.txt 'Pillow>=10.1,<14'
+      - name: Verify dependency consistency
+        run: python -m pip check
+      - name: Check CLI help
+        run: python main.py --help
+      - name: Run synthetic DOCX regressions
+        run: python -m unittest discover -s tests -v

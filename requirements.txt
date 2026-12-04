@@ -1,0 +1,5 @@
+Faker>=30,<50
+presidio-analyzer>=2.2,<3
+python-docx>=1.2,<2
+spacy>=3.8,<3.9
+en-core-web-lg @ https://github.com/explosion/spacy-models/releases/download/en_core_web_lg-3.8.0/en_core_web_lg-3.8.0-py3-none-any.whl
